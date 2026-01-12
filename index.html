@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김서연 | 프론트엔드 개발자 포트폴리오</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#111827',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .backdrop-blur-md {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="transition-colors duration-500 bg-blue-50 dark:bg-gray-900 overflow-x-hidden">
+    <!-- Background Gradient -->
+    <div id="bg-gradient" class="fixed inset-0 opacity-40 pointer-events-none bg-gradient-to-br from-blue-100 via-white to-indigo-100 dark:from-indigo-900 dark:via-gray-900 dark:to-purple-900"></div>
+
+    <!-- Navigation / Toggle -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-end">
+        <button 
+            onclick="toggleDarkMode()"
+            id="theme-toggle"
+            class="p-3 rounded-full shadow-lg transition-all transform hover:scale-110 bg-white text-indigo-600 dark:bg-gray-800 dark:text-yellow-400"
+        >
+            <i data-lucide="moon" id="toggle-icon"></i>
+        </button>
+    </nav>
+
+    <main class="relative z-10 max-w-4xl mx-auto px-6 pt-24 pb-20">
+        
+        <!-- Header Section -->
+        <section class="text-center mb-16">
+            <div class="relative inline-block mb-6">
+                <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 shadow-xl mx-auto border-white dark:border-indigo-500">
+                    <img 
+                        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200&h=200" 
+                        alt="Profile" 
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://via.placeholder.com/150'"
+                    />
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-2 text-gray-800 dark:text-white">
+                김서연 <span class="text-xl font-normal opacity-70">(Kim Seoyeon)</span>
+            </h1>
+            <p class="text-xl font-semibold mb-4 text-indigo-600 dark:text-indigo-400">
+                프론트엔드 개발자
+            </p>
+            <p class="max-w-xl mx-auto text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+                사용자 경험을 최우선으로 생각하는 프론트엔드 개발자입니다.
+            </p>
+
+            <!-- Social Buttons -->
+            <div class="flex justify-center gap-4 mt-8">
+                <a href="mailto:seoyeon.kim@example.com" class="p-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-lg flex items-center gap-2">
+                    <i data-lucide="mail" class="w-5 h-5"></i> <span class="hidden sm:inline">Contact Me</span>
+                </a>
+                <a href="https://github.com/seoyeonkim" target="_blank" class="p-3 rounded-xl transition-all shadow-lg bg-white text-gray-800 hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <a href="https://linkedin.com/in/seoyeonkim" target="_blank" class="p-3 rounded-xl transition-all shadow-lg bg-white text-gray-800 hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section class="mb-12 p-8 rounded-3xl shadow-xl backdrop-blur-md transition-colors bg-white/80 text-gray-800 dark:bg-gray-800/80 dark:text-white">
+            <div class="flex items-center gap-3 mb-6">
+                <i data-lucide="user" class="text-indigo-500"></i>
+                <h2 class="text-2xl font-bold">About Me</h2>
+            </div>
+            <p class="text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+                안녕하세요! 3년차 프론트엔드 개발자 김서연입니다. 사용자가 직관적으로 사용할 수 있는 인터페이스를 만드는 것에 열정을 가지고 있습니다. 최신 웹 기술을 활용하여 빠르고 아름다운 웹 애플리케이션을 개발하는 것을 즐깁니다.
+            </p>
+        </section>
+
+        <!-- Tech Stack Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12" id="tech-stack">
+            <!-- Content generated via script for cleaner structure -->
+        </div>
+
+        <!-- Experience / Projects -->
+        <section class="mb-12 p-8 rounded-3xl shadow-xl backdrop-blur-md transition-colors bg-white/80 text-gray-800 dark:bg-gray-800/80 dark:text-white">
+            <div class="flex items-center gap-3 mb-8">
+                <i data-lucide="briefcase" class="text-indigo-500"></i>
+                <h2 class="text-2xl font-bold">Experience</h2>
+            </div>
+            <div class="space-y-8" id="projects-list">
+                <!-- Projects will be injected here -->
+            </div>
+        </section>
+
+        <!-- Footer / Contact Info -->
+        <footer class="p-8 rounded-3xl shadow-xl backdrop-blur-md text-center transition-colors bg-white/80 text-gray-800 dark:bg-gray-800/80 dark:text-white">
+            <h2 class="text-2xl font-bold mb-6">Let's Connect</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-md mx-auto">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="mail" class="text-indigo-500 w-5 h-5"></i>
+                    <span class="text-sm truncate">seoyeon.kim@example.com</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i data-lucide="globe" class="text-indigo-500 w-5 h-5"></i>
+                    <span class="text-sm">seoyeon.dev</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i data-lucide="github" class="text-indigo-500 w-5 h-5"></i>
+                    <span class="text-sm">/seoyeonkim</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i data-lucide="linkedin" class="text-indigo-500 w-5 h-5"></i>
+                    <span class="text-sm">/in/seoyeonkim</span>
+                </div>
+            </div>
+            <p class="mt-8 text-xs opacity-50 font-medium">
+                © 2025 Kim Seoyeon. Built with HTML, JS & Tailwind CSS.
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Tech Stack Data
+        const techStacks = [
+            { category: "Frontend", icon: "layout", skills: ["React", "Next.js", "TypeScript", "Vue.js"] },
+            { category: "Styling", icon: "layers", skills: ["CSS3", "Sass", "Tailwind CSS", "Styled-components"] },
+            { category: "Tools", icon: "wrench", skills: ["Git", "Figma", "Webpack", "Vite"] },
+            { category: "Others", icon: "code", skills: ["REST API", "GraphQL", "Firebase"] }
+        ];
+
+        // Projects Data
+        const projects = [
+            {
+                title: "E-commerce 플랫폼 리뉴얼",
+                period: "2024",
+                description: "대규모 커머스 플랫폼의 프론트엔드 아키텍처 설계 및 UI 개선을 주도했습니다.",
+                tags: ["React", "Next.js", "Tailwind"]
+            },
+            {
+                title: "모바일 반응형 대시보드 개발",
+                period: "2023",
+                description: "다양한 디바이스 환경을 지원하는 데이터 시각화 대시보드를 구축했습니다.",
+                tags: ["TypeScript", "Vite", "Chart.js"]
+            },
+            {
+                title: "디자인 시스템 구축 및 라이브러리 제작",
+                period: "2023",
+                description: "사내 공통 컴포넌트 라이브러리를 제작하여 개발 생산성을 30% 향상시켰습니다.",
+                tags: ["Styled-components", "Storybook"]
+            }
+        ];
+
+        // Theme Toggle Logic
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('toggle-icon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.setAttribute('data-lucide', 'moon');
+            } else {
+                html.classList.add('dark');
+                icon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        }
+
+        // Render Tech Stack
+        const techStackContainer = document.getElementById('tech-stack');
+        techStacks.forEach(stack => {
+            const div = document.createElement('div');
+            div.className = `p-6 rounded-3xl shadow-lg backdrop-blur-md transition-all hover:translate-y-[-4px] bg-white/80 text-gray-800 dark:bg-gray-800/80 dark:text-white`;
+            div.innerHTML = `
+                <div class="flex items-center gap-3 mb-4 text-indigo-500">
+                    <i data-lucide="${stack.icon}" class="w-5 h-5"></i>
+                    <h3 class="font-bold text-xl">${stack.category}</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    ${stack.skills.map(skill => `
+                        <span class="px-3 py-1 rounded-full text-sm font-medium border bg-indigo-50 border-indigo-100 text-indigo-600 dark:bg-gray-700 dark:border-gray-600 dark:text-indigo-300">
+                            ${skill}
+                        </span>
+                    `).join('')}
+                </div>
+            `;
+            techStackContainer.appendChild(div);
+        });
+
+        // Render Projects
+        const projectsContainer = document.getElementById('projects-list');
+        projects.forEach(project => {
+            const div = document.createElement('div');
+            div.className = "relative pl-8 border-l-2 border-indigo-100 dark:border-gray-700";
+            div.innerHTML = `
+                <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-indigo-600 dark:bg-indigo-500"></div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white">${project.title}</h3>
+                    <span class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">${project.period}</span>
+                </div>
+                <p class="mb-4 text-gray-600 dark:text-gray-400">${project.description}</p>
+                <div class="flex flex-wrap gap-2">
+                    ${project.tags.map(tag => `
+                        <span class="text-xs px-2 py-1 rounded bg-indigo-600/10 text-indigo-600 dark:bg-white/10 dark:text-gray-300">
+                            #${tag}
+                        </span>
+                    `).join('')}
+                </div>
+            `;
+            projectsContainer.appendChild(div);
+        });
+
+        // Initialize Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
